@@ -30,9 +30,6 @@ overrideTargets:
   - clusterSelector:
       matchLabels:
         needs-ollama: "true"
-  - clusterSelector:
-      matchLabels:
-         has-gpu: "nvidia"
 dependsOn:
   - selector:
       matchLabels:
