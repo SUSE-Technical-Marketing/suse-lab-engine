@@ -10,7 +10,7 @@ import { renderPlan } from "../src/plan";
 // modelled must not change what a lab says it will build: if this snapshot changes, so did the plan.
 // (Update it deliberately with `vitest -u` when a plan is meant to change.)
 
-const LABS_DIR = path.resolve(__dirname, "..", "..", "labs");
+const LABS_DIR = path.resolve(__dirname, "..", "..", "reference-labs");
 const labFiles = fs.readdirSync(LABS_DIR).filter(f => f.endsWith(".yaml")).sort();
 
 let tmp: string;

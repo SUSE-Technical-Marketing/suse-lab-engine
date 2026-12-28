@@ -1,0 +1,198 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`lab plan of the example labs > empty.yaml 1`] = `
+"Lab empty  (domain lab.geeko.me, TLS letsencrypt)
+
+Harvesters
+  none
+
+Hosts
+  none"
+`;
+
+exports[`lab plan of the example labs > machines-only.yaml 1`] = `
+"Lab machines-only  (domain lab.geeko.me, TLS none)
+
+Harvesters
+  none
+
+Hosts
+  machine-01  existing machine lab@machine-01.lab.geeko.me, leap-16
+    machine-01.lab.geeko.me  profiles: rke2
+  machine-02  existing machine lab@machine-02.lab.geeko.me, leap-16
+    machine-02.lab.geeko.me  profiles: rke2 → metallb → traefik
+
+Secrets
+  ok       ssh-key"
+`;
+
+exports[`lab plan of the example labs > mlm-multi-os.yaml 1`] = `
+"Lab mlm-multi-os  (domain lab.geeko.me, TLS letsencrypt)
+
+Harvesters
+  hv-north  https://hv-north.lab.example.com  (TLS not verified)
+    networks: untagged, vlan100 (dhcp) [default]
+    storage class: longhorn-single (1 replica)
+    images: leap-16 (download), rocky-9 (download), sl-micro-6.1 (download), sles-16 (download), ubuntu-24.04 (download)
+
+Hosts
+  mlm  VM on hv-north, sl-micro-6.1, 4 CPU / 16Gi / 400Gi, network vlan100
+    mlm.lab.geeko.me  profiles: mlm-server
+  sles-01  VM on hv-north, sles-16, 2 CPU / 4Gi / 40Gi, network vlan100
+    sles-01.lab.geeko.me  profiles: mlm-client
+  ubuntu-01  VM on hv-north, ubuntu-24.04, 2 CPU / 4Gi / 40Gi, network vlan100
+    ubuntu-01.lab.geeko.me  profiles: mlm-client
+  rocky-01  VM on hv-north, rocky-9, 2 CPU / 4Gi / 40Gi, network vlan100
+    rocky-01.lab.geeko.me  profiles: mlm-client
+  leap-01  VM on hv-north, leap-16, 2 CPU / 4Gi / 40Gi, network vlan100
+    leap-01.lab.geeko.me  profiles: mlm-client
+
+Secrets
+  ok       cloudflare (token)
+  ok       mlm-admin
+  ok       routeros (username + password)
+  ok       scc-regcode-sles
+  ok       scc-regcode-slmicro
+  ok       ssh-key"
+`;
+
+exports[`lab plan of the example labs > rancher-custom-edge.yaml 1`] = `
+"Lab rancher-custom-edge  (domain lab.geeko.me, TLS letsencrypt)
+
+Harvesters
+  hv-north  https://hv-north.lab.example.com  (TLS not verified)
+    networks: untagged [default]
+    storage class: longhorn-single (1 replica)
+    images: leap-16 (download)
+
+Hosts
+  rancher  VM on hv-north, leap-16, 4 CPU / 16Gi / 100Gi, network untagged
+    rancher.lab.geeko.me  profiles: k3s → cert-manager → sprouter → traefik → rancher
+  nuc-01  existing machine root@nuc-01.lab.geeko.me, sles-16
+    nuc-01.lab.geeko.me  profiles: none
+
+Downstream clusters
+  edge  metal rke2, managed by Rancher on rancher, labels env=edge
+    node nuc-01 [etcd, controlplane, worker]
+
+Fleet (Rancher on rancher)
+  groups: all-downstream-clusters, edge
+  repo lab-setup-base  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/base → all-downstream-clusters
+  repo lab-setup-demos  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/demos
+  repo fleet-local/lab-setup-local  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/local
+  repo lab-setup-platform  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/platform
+  repo lab-setup-thirdparty  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/thirdparty
+  helmop suse-observability  suse-observability 2.12.0 from https://charts.rancher.com/server-charts/prime/suse-observability → needs-observability=true
+  skipped repo ai-apps: needs appco
+  skipped repo lab-setup-appco: needs appco
+  skipped repo lab-setup-suse: needs scc
+
+Kubernetes secrets and configmaps
+  skipped secret fleet-default/application-collection-basicauth on rancher: needs appco
+  skipped secret fleet-secrets/appco-values.yaml: needs appco
+  skipped secret fleet-secrets/harbor-values.yaml: needs appco
+  skipped secret fleet-secrets/suse-registry-values.yaml: needs scc
+  skipped secret fleet-secrets/suse-observability-values.yaml: needs suse-observability-license, suse-observability-password, suse-observability-token
+  skipped secret fleet-default/fleet-secrets on rancher: needs downstream-secrets (outrider) on rancher
+  skipped secret fleet-default/scc-suse-basicauth on rancher: needs scc
+
+Secrets
+  ok       cloudflare (token)
+  ok       rancher-admin
+  ok       routeros (username + password)
+  ok       scc-regcode-sles
+  ok       ssh-key"
+`;
+
+exports[`lab plan of the example labs > rancher-harvester-rke2.yaml 1`] = `
+"Lab rancher-harvester-rke2  (domain lab.geeko.me, TLS letsencrypt)
+
+Harvesters
+  hv-north  https://hv-north.lab.example.com  (TLS not verified)
+    networks: untagged, vlan100 (dhcp) [default]
+    storage class: longhorn-single (1 replica)
+    images: leap-16 (download), sles-16 (download)
+
+Hosts
+  rancher  VM on hv-north, leap-16, 4 CPU / 16Gi / 100Gi, network vlan100
+    rancher.lab.geeko.me  profiles: k3s → cert-manager → sprouter → traefik → rancher
+
+Downstream clusters
+  apps  rke2 on hv-north, managed by Rancher on rancher, labels env=demo
+    pool all: 3 × 4 CPU / 8Gi / 60Gi, sles-16, network vlan100 [etcd, controlplane, worker]
+
+Fleet (Rancher on rancher)
+  groups: all-downstream-clusters, demo
+  repo lab-setup-base  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/base → all-downstream-clusters
+  repo lab-setup-demos  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/demos
+  repo fleet-local/lab-setup-local  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/local
+  repo lab-setup-platform  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/platform
+  repo lab-setup-thirdparty  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/thirdparty
+  helmop suse-observability  suse-observability 2.12.0 from https://charts.rancher.com/server-charts/prime/suse-observability → needs-observability=true
+  skipped repo ai-apps: needs appco
+  skipped repo lab-setup-appco: needs appco
+  skipped repo lab-setup-suse: needs scc
+
+Kubernetes secrets and configmaps
+  skipped secret fleet-default/application-collection-basicauth on rancher: needs appco
+  skipped secret fleet-secrets/appco-values.yaml: needs appco
+  skipped secret fleet-secrets/harbor-values.yaml: needs appco
+  skipped secret fleet-secrets/suse-registry-values.yaml: needs scc
+  skipped secret fleet-secrets/suse-observability-values.yaml: needs suse-observability-license, suse-observability-password, suse-observability-token
+  skipped secret fleet-default/fleet-secrets on rancher: needs downstream-secrets (outrider) on rancher
+  skipped secret fleet-default/scc-suse-basicauth on rancher: needs scc
+
+Secrets
+  ok       cloudflare (token)
+  ok       rancher-admin
+  ok       routeros (username + password)
+  ok       scc-regcode-sles
+  ok       ssh-key"
+`;
+
+exports[`lab plan of the example labs > rancher-mlm-airgap.yaml 1`] = `
+"Lab rancher-mlm-airgap  (domain lab.geeko.me, TLS letsencrypt)
+
+Harvesters
+  hv-north  https://hv-north.lab.example.com  (TLS not verified)
+    networks: untagged, vlan100 (dhcp) [default]
+    storage class: longhorn-single (1 replica)
+    images: leap-16 (download), sl-micro-6.1 (download)
+
+Hosts
+  rancher  VM on hv-north, leap-16, 4 CPU / 16Gi / 100Gi, network vlan100
+    rancher.lab.geeko.me  profiles: k3s → cert-manager → sprouter → traefik → rancher
+  mlm  VM on hv-north, sl-micro-6.1, 4 CPU / 16Gi / 300Gi, network vlan100
+    mlm.lab.geeko.me  profiles: mlm-server
+  registry  VM on hv-north, leap-16, 2 CPU / 4Gi / 200Gi, network vlan100
+    registry.lab.geeko.me  profiles: hauler
+
+Fleet (Rancher on rancher)
+  groups: all-downstream-clusters
+  repo lab-setup-base  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/base → all-downstream-clusters
+  repo lab-setup-demos  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/demos
+  repo fleet-local/lab-setup-local  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/local
+  repo lab-setup-platform  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/platform
+  repo lab-setup-thirdparty  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/thirdparty
+  helmop suse-observability  suse-observability 2.12.0 from https://charts.rancher.com/server-charts/prime/suse-observability → needs-observability=true
+  skipped repo ai-apps: needs appco
+  skipped repo lab-setup-appco: needs appco
+  skipped repo lab-setup-suse: needs scc
+
+Kubernetes secrets and configmaps
+  skipped secret fleet-default/application-collection-basicauth on rancher: needs appco
+  skipped secret fleet-secrets/appco-values.yaml: needs appco
+  skipped secret fleet-secrets/harbor-values.yaml: needs appco
+  skipped secret fleet-secrets/suse-registry-values.yaml: needs scc
+  skipped secret fleet-secrets/suse-observability-values.yaml: needs suse-observability-license, suse-observability-password, suse-observability-token
+  skipped secret fleet-default/fleet-secrets on rancher: needs downstream-secrets (outrider) on rancher
+  skipped secret fleet-default/scc-suse-basicauth on rancher: needs scc
+
+Secrets
+  ok       cloudflare (token)
+  ok       mlm-admin
+  ok       rancher-admin
+  ok       routeros (username + password)
+  ok       scc-regcode-slmicro
+  ok       ssh-key"
+`;

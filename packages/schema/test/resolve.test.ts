@@ -6,7 +6,7 @@ import { parseAllDocuments } from "yaml";
 import { formatDiagnostic, loadLab, LoadResult, ObjectTemplate, objectTemplateContext, renderSecretTemplate, renderTemplate } from "../src";
 import { labDocument, personalDocument, resolverPath } from "./as-documents";
 
-const LABS_DIR = path.resolve(__dirname, "..", "..", "..", "labs");
+const LABS_DIR = path.resolve(__dirname, "..", "..", "..", "reference-labs");
 
 let tmp: string;
 let personalConfig: string;
@@ -1264,7 +1264,7 @@ downstream:
             expect(result.lab!.stackPacks.map(p => ({ ...p, stackPack: p.stackPack.archive ?? "catalog" }))).toEqual([
                 { observer: "obs", url: "https://observability.obs.lab.geeko.me", name: "open-telemetry", stackPack: "catalog", adminToken: "{{ secrets.observability.token }}" },
                 // Built from source: its .sts, which `lab stackpacks` builds before `up`.
-                { observer: "obs", url: "https://observability.obs.lab.geeko.me", name: "suse-ai", stackPack: expect.stringMatching(/^https:\/\/github\.com\/SUSE\/suse-ai-observability-extension\/archive\/refs\/tags\/v\{version\}\.zip$/), file: expect.stringMatching(/\/lab\/\.cache\/stackpacks\/suse-ai-3\.0\.0\.sts$/), adminToken: "{{ secrets.observability.token }}" },
+                { observer: "obs", url: "https://observability.obs.lab.geeko.me", name: "suse-ai", stackPack: expect.stringMatching(/^https:\/\/github\.com\/SUSE\/suse-ai-observability-extension\/archive\/refs\/tags\/v\{version\}\.zip$/), file: expect.stringMatching(/\/\.cache\/stackpacks\/suse-ai-3\.0\.0\.sts$/), adminToken: "{{ secrets.observability.token }}" },
             ]);
             expect(result.lab!.stackPacks[1].stackPack).toMatchObject({ kind: "StackPack", version: "3.0.0", path: "stackpack/suse-ai", sha256: expect.stringMatching(/^[0-9a-f]{64}$/), unlocked: "overwrite" });
             expect(result.lab!.stackPacks[0].stackPack).toEqual({ kind: "StackPack", unlocked: "fail", icon: "activity", description: expect.any(String) });

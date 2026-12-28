@@ -70,7 +70,7 @@ describe("sites", () => {
     });
 
     it("lists no site for a lab with only existing machines", () => {
-        expect(sitesOf(load("asgard-m4-machines.yaml")).filter(s => s.kind === "harvester")).toEqual([]);
+        expect(sitesOf(load("machines-only.yaml")).filter(s => s.kind === "harvester")).toEqual([]);
     });
 
     it("a Harvester is exclusive (its add-ons and default storage class belong to one lab), an AWS site is shared (a VPC per lab)", () => {

@@ -4,12 +4,12 @@ import * as path from "node:path";
 import { afterAll, beforeAll } from "vitest";
 import { parseAllDocuments } from "yaml";
 
-// The example labs in labs/ need a personal config for what is not theirs to say: where each
+// The reference labs in reference-labs/ need a personal config for what is not theirs to say: where each
 // Harvester and AWS site is, and the images of OS profiles that have no public one. The fixture
 // makes one from the lab files themselves (every Harvester and AWS site they declare), and a fake
 // home with the ssh public key they reference. Call `labsFixture()` at the top of a test file.
 
-export const LABS_DIR = path.resolve(__dirname, "..", "..", "..", "labs");
+export const LABS_DIR = path.resolve(__dirname, "..", "..", "..", "reference-labs");
 export const labFiles = fs.readdirSync(LABS_DIR).filter(f => f.endsWith(".yaml")).sort();
 
 /** The names of the documents of a kind, across every lab file. */

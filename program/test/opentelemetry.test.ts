@@ -239,7 +239,7 @@ describe("OpenTelemetry on a downstream cluster", () => {
         // Built from source: the .sts `lab stackpacks` built, uploaded by `up`.
         expect(suseAi).toMatchObject({
             url: "https://observability.obs.lab.example.com", name: "suse-ai", version: "3.0.0", unlocked: "overwrite",
-            file: expect.stringMatching(/\/lab\/\.cache\/stackpacks\/suse-ai-3\.0\.0\.sts$/),
+            file: expect.stringMatching(/\/\.cache\/stackpacks\/suse-ai-3\.0\.0\.sts$/),
             sha256: expect.stringMatching(/^[0-9a-f]{64}$/),
         });
         expect(suseAi).not.toHaveProperty("archive");

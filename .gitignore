@@ -5,3 +5,7 @@ program/Pulumi.*.yaml
 *.kubeconfig
 # StackPacks built from source by `lab stackpacks` (DESIGN.md §9.6), for `up` to upload.
 .cache/
+
+# Your own lab files: not version controlled (they name your hosts, domain and email).
+# `reference-labs/` holds the labs the tests and DESIGN.md use.
+/labs/

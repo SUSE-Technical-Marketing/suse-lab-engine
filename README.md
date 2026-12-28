@@ -15,8 +15,8 @@ one command. See [DESIGN.md](DESIGN.md) for the full design and the lab file ref
 ```bash
 cd lab
 mise install                 # node, bun, pulumi, crd2pulumi
-mise run lab -- validate     # (installs the workspace's packages with bun first) labs/rancher-harvester-rke2.yaml
-mise run lab -- plan     labs/rancher-harvester-rke2.yaml
+mise run lab -- validate     # (installs the workspace's packages with bun first) reference-labs/rancher-harvester-rke2.yaml
+mise run lab -- plan     reference-labs/rancher-harvester-rke2.yaml
 ```
 
 Commands: `validate`, `plan`, `preview`, `up` (`--refresh` first reads what's really there: an
@@ -406,5 +406,6 @@ mise run crds            # after changing packages/crds/crd-sources/: regenerate
 | `packages/schema/src/profiles/` | Profile rule checks; the profiles themselves are `Profile` documents in `catalog/profiles/` |
 | `packages/core/` | Harvester API client, ownership claims |
 | `catalog/` | Built-in defaults as documents (see Catalog above): `plugins.yaml`, `secrets/`, `configmaps/`, Fleet repos and groups in `fleet/`, OS profiles in `os/` (`lab catalog` shows the effective set) |
-| `labs/` | The author's lab files (test and reference labs; they name his Harvesters and domain) |
+| `reference-labs/` | The labs the tests and DESIGN.md use (reference and acceptance labs) |
+| `labs/` | Your own lab files; not version controlled (git ignores the directory) |
 | `examples/` | Generic example labs to copy: `lab examples` lists them, `lab examples <name> > my-lab.yaml` prints one, `lab plan --example <name>` uses one in place |
