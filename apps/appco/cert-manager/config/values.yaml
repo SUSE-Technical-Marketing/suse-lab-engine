@@ -1,0 +1,8 @@
+cloudflare:
+  token: ""
+letsencrypt:
+  prod:
+    email: ""
+wildcard:
+  enabled: false
+  domain: ""

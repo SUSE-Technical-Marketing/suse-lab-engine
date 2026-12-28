@@ -1,0 +1,22 @@
+controller:
+  replicas: 1
+storage:
+  replicas: 1
+  postgres:
+    cnpg:
+      # storage:
+      #   storageClass: longhorn-single
+      instances: 1
+worker:
+  replicas: 1
+nats:
+  config:
+    jetstream:
+      filestore:
+        pvc:
+          size: 2Gi
+          # storageClassName: longhorn-single
+    resolver:
+      pvc:
+        size: 2Gi
+        # storageClassName: longhorn-single
