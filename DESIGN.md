@@ -418,7 +418,7 @@ fleet:
   repos: default                 # `default` = the current lab-setup-* GitRepos, or a list:
   # repos:
   #   - name: lab-setup-base
-  #     url: https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git
+  #     url: https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git
   #     paths: [/apps/base]
   #     group: edge
 ```
@@ -1755,7 +1755,7 @@ chart's subcharts made the `lab-setup-platform` repo fail.
 ```yaml
 # repos/lab-setup-appco.yaml
 default: true                              # created when a rancher profile lists no fleet.repos
-url: https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git
+url: https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git
 branch: main
 paths: [/apps/appco]
 target: all-downstream-clusters            # a group from groups.yaml

@@ -5,7 +5,7 @@ metadata:
   description: apps/local of this repository
 spec:
   default: true
-  url: https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git
+  url: https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git
   branch: main
   paths: [ /apps/local ]
   namespace: fleet-local

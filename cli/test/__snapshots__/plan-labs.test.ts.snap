@@ -77,11 +77,11 @@ Downstream clusters
 
 Fleet (Rancher on rancher)
   groups: all-downstream-clusters, edge
-  repo lab-setup-base  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/base → all-downstream-clusters
-  repo lab-setup-demos  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/demos
-  repo fleet-local/lab-setup-local  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/local
-  repo lab-setup-platform  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/platform
-  repo lab-setup-thirdparty  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/thirdparty
+  repo lab-setup-base  https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git@main /apps/base → all-downstream-clusters
+  repo lab-setup-demos  https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git@main /apps/demos
+  repo fleet-local/lab-setup-local  https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git@main /apps/local
+  repo lab-setup-platform  https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git@main /apps/platform
+  repo lab-setup-thirdparty  https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git@main /apps/thirdparty
   helmop suse-observability  suse-observability 2.12.0 from https://charts.rancher.com/server-charts/prime/suse-observability → needs-observability=true
   skipped repo ai-apps: needs appco
   skipped repo lab-setup-appco: needs appco
@@ -123,11 +123,11 @@ Downstream clusters
 
 Fleet (Rancher on rancher)
   groups: all-downstream-clusters, demo
-  repo lab-setup-base  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/base → all-downstream-clusters
-  repo lab-setup-demos  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/demos
-  repo fleet-local/lab-setup-local  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/local
-  repo lab-setup-platform  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/platform
-  repo lab-setup-thirdparty  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/thirdparty
+  repo lab-setup-base  https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git@main /apps/base → all-downstream-clusters
+  repo lab-setup-demos  https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git@main /apps/demos
+  repo fleet-local/lab-setup-local  https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git@main /apps/local
+  repo lab-setup-platform  https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git@main /apps/platform
+  repo lab-setup-thirdparty  https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git@main /apps/thirdparty
   helmop suse-observability  suse-observability 2.12.0 from https://charts.rancher.com/server-charts/prime/suse-observability → needs-observability=true
   skipped repo ai-apps: needs appco
   skipped repo lab-setup-appco: needs appco
@@ -169,11 +169,11 @@ Hosts
 
 Fleet (Rancher on rancher)
   groups: all-downstream-clusters
-  repo lab-setup-base  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/base → all-downstream-clusters
-  repo lab-setup-demos  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/demos
-  repo fleet-local/lab-setup-local  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/local
-  repo lab-setup-platform  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/platform
-  repo lab-setup-thirdparty  https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git@main /apps/thirdparty
+  repo lab-setup-base  https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git@main /apps/base → all-downstream-clusters
+  repo lab-setup-demos  https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git@main /apps/demos
+  repo fleet-local/lab-setup-local  https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git@main /apps/local
+  repo lab-setup-platform  https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git@main /apps/platform
+  repo lab-setup-thirdparty  https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git@main /apps/thirdparty
   helmop suse-observability  suse-observability 2.12.0 from https://charts.rancher.com/server-charts/prime/suse-observability → needs-observability=true
   skipped repo ai-apps: needs appco
   skipped repo lab-setup-appco: needs appco

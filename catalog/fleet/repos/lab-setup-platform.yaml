@@ -5,7 +5,7 @@ metadata:
   description: apps/platform of this repository
 spec:
   default: true
-  url: https://github.com/SUSE-Technical-Marketing/suse-rancher-prime-setup.git
+  url: https://github.com/SUSE-Technical-Marketing/suse-lab-engine.git
   branch: main
   paths: [ /apps/platform ]
   uses: [ fleet-secrets ]
